@@ -2,30 +2,15 @@
 # Created in affiliation with the Cnidarian Evolutionary Ecology Lab (CEE) at the University Southern California and the Perry Institute for Marine Science (PIMS)
 
 # PURPOSE: This script uses provided photosets to build scaled models of individual coral colonies via command line Agisoft Metashape. Scales are based on the adjustables that surround each coral during the imaging process.
-# Tested in Metashape 1.8.3 (64 bit)
+# Tested in Metashape 2.2.1 (64 bit)
 
 # ACKNOWLEDGEMENTS:
 # This script has been influenced by the following people and their open source scripts:
 	# 1. Will Greene and Sam Marshall (PIMS). Github link: https://github.com/Perry-Institute/Metashape_Reef/blob/main/FullUW_dialog_SM_202210.py
 	# 2. Wyatt Million (CEE). Github link: https://github.com/wyattmillion/Coral3DPhotogram/blob/master/metashapeBase.py
 
-##### SUMMARY STEPS FOR HOW TO BATCH PROCESS METASHAPE MODELS #####
-# 1. For a given timepoint, organize all photosets into unique folders labeled with identifying information (Timepoint/Modetype/Date_Reef_Array) on your machine (ex. ORCC_October2022/Rack/102422_Looe/Tag2).
-# 2. Secure copy the timepoint directory (containing all photosets) from my machine to the HPC (/scratch1/migomez/3Dmodels/source_images).
-	# $ scp -r /Users/migomez/Documents/USC/3Dmodels/source_images/ORCC_October2023/Rack migomez@hpc-transfer1.usc.edu:/scratch1/migomez/3Dmodels/source_images/ORCC_October2023/Rack
-# 3. Automatically build a unique python script for each photoset (ex. rackfull_template.py) and generate a slurm script containing a submission value for each new python script.
-	# $ ./buildscripts_rack.sh ORCC_October2022	(run on Endeavor within /project/ckenkel_26/software/metashape-pro)
-# 4. Submit a batch job to process one or more models by running the slurm script that was created in the prior step.
-	# $ sbatch ORCC_October2022_MetashapeJobSubmit.slm 	(run on Endeavor)
-# 5. Once you recieve a batch job completion email, then secure copy the entire timepoint output directory (including all .psz, .obj, report, ect) to my computer.
-	# $ scp -r migomez@hpc-transfer1.usc.edu:/scratch1/migomez/3Dmodels/models/ORCC_October2023/Rack /Users/migomez/Documents/USC/3Dmodels/models/October2023/Rack
-# 6. Visualize models in Metashape!
-
-
 
 ### WORKFLOW FOR BUILDING METASHAPE MODELS ###
-
-
 
 
 ###### PART I - SET UP ######
@@ -38,7 +23,6 @@ import os
 import glob
 import math
 
-
 ## Set file paths:
 source_images = "/Volumes/Biggggg/AcroFLaT/ReciprocalTransplant/DRTO_June2023/DRTO_June2023_images/062823_PulaskiShoal/062823_PS_3C_blueZip_BC/062823_3C_BC_PS_Y102"
 project = "AcroFLaT"		 # replace this if changing projects!
@@ -50,23 +34,23 @@ timepoint=array[6]
 output=f"/Users/migomez/Desktop/models/{project}/{timepoint}/"
 #output=f"/Users/migomez/Desktop/models/{project}/{timepoint}/{scoupr}/"
 
-
-
 ## Point to the scalebar and coordinate files
 scalebars_path = '/Users/migomez/Documents/USC/Photogrammetry/Scales:Coords/Adjustable3Scale_BARSTICKERS_060123.txt'
-
 # Other options:
 #Adjustable1AScale_011623.txt  Adjustable2AScale_011623.txt             MoteScaleBars.txt      RackCoords_101422_OLD.txt  RackScale_012423.txt
 #Adjustable1BScale_011623.txt  Adjustable2BScale_011623.txt             RackCoords_011723.txt  RackCoords_101422.txt      RackScale_101422.txt
 #Adjustable1BScale_041823.txt  Adjustable3Scale_BARSTICKERS_060123.txt  RackCoords_012423.txt  RackScale_011723.txt	  BARSTICKERS_060123.txt
 
 
+
+
+
+
+
 ## Set constants:
 doc = Metashape.app.document
 # chunk = doc.addChunk() # On HPC only
 chunk = doc.chunk # If running on my machine, include this.
-
-
 
 
 ### 2. Load in photos & save to output location
@@ -79,12 +63,8 @@ photoset=glob.glob(cwd+"/*.JPG") 	# directs metashape to photos to be used to bu
 chunk.addPhotos(photoset) 	# adds photos to project
 doc.save(output+swd[-1]+'.psz') 	# names the Metashape Project file based on the last portion of swd
 
-
 ## Rename the chunk to the file name
 chunk.label = os.path.splitext(os.path.basename(doc.path))[0]
-
-
-
 
 
 ### 3. Align photos and build the sparse point cloud
