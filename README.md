@@ -10,6 +10,7 @@ Both the GUI and HPC workflows utilize a template processing script which runs i
 
 Models are automatically scaled during processing according to the distances between unique Agisoft Metashape markers in the target region (more below). Outputs include Metashape specific 3D model files (.psz), build reports (.pdf), and shape/accessory files (.jpg, .mtl, .obj) for use in other 3D model viewing and phenotyping softwares, such as MeshLab.
 <br>
+<br>
 <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> 
 <br>
 <br>
@@ -20,6 +21,7 @@ The template scripts utilized for batch processing 3D models with either workflo
 2. **Fragrammeter**: Automatically captured image sets of live coral fragments reared on plugs in an aquaria system or small skeletons, imaged with the custom built Fragrammeter imaging station. Corals are placed within a custom 3D printed holder  during in-air imaging. The holder features Metashape target scalebars and small corner markers which allow for automatic scaling and the construction of a local coordinate system for model alignment across sequential timepoints (ie. centering). Please see https://www.protocols.io/edit/the-fragrammeter-an-open-source-instrument-to-phot-g8qebzvtf for details on the Fragrammeter.
    
 3. **Rack:** Manually captured images of up to 10 corals held within a custom rack to increase throughput (can be used both in-water and in-air). This method relies on the ability for coral fragments to be physically moved and momentarily secured in the rack holders. This method is much less commonly used.
+<br>
 <br>
 <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> 
 <br>
@@ -36,6 +38,7 @@ Meanwhile, the HPC processing pipeline physically duplicates the template script
 - **template_MetashapeJobSubmit.slm**: final script for job submission
 
 In addition to containing the necessary scripts for batch processing, each image type x workflow selection contains printable scalebars, example scalebar text files, example image sets and models.
+<br>
 <br>
 <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> 
 <br>
