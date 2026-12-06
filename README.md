@@ -22,7 +22,6 @@ The template scripts utilized for batch processing 3D models with either workflo
    
 3. **Rack:** Manually captured images of up to 10 corals held within a custom rack to increase throughput (can be used both in-water and in-air). This method relies on the ability for coral fragments to be physically moved and momentarily secured in the rack holders. This method is much less commonly used.
 <br>
-<br>
 <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> <> 
 <br>
 <br>
