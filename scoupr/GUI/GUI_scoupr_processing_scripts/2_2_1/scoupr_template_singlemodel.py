@@ -12,7 +12,6 @@
 
 ### WORKFLOW FOR BUILDING METASHAPE MODELS ###
 
-
 ###### PART I - SET UP ######
 
 ### 1. Set up environment: Load modules, set filepaths & set constants
@@ -40,10 +39,6 @@ scalebars_path = '/Users/migomez/Documents/USC/Photogrammetry/Scales:Coords/Adju
 #Adjustable1AScale_011623.txt  Adjustable2AScale_011623.txt             MoteScaleBars.txt      RackCoords_101422_OLD.txt  RackScale_012423.txt
 #Adjustable1BScale_011623.txt  Adjustable2BScale_011623.txt             RackCoords_011723.txt  RackCoords_101422.txt      RackScale_101422.txt
 #Adjustable1BScale_041823.txt  Adjustable3Scale_BARSTICKERS_060123.txt  RackCoords_012423.txt  RackScale_011723.txt	  BARSTICKERS_060123.txt
-
-
-
-
 
 
 
